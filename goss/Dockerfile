@@ -1,8 +1,8 @@
 # Build goss from source with updated dependencies
 # Usage: COPY --from=timjdfletcher/goss:latest /goss /path/to/goss
 
-ARG GO_VERSION="1.26"
-ARG GOSS_VERSION="v0.4.9"
+ARG GO_VERSION="1.27"
+ARG GOSS_VERSION="v0.4.10"
 
 FROM golang:${GO_VERSION} AS builder
 

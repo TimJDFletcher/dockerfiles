@@ -63,7 +63,7 @@ FROM timjdfletcher/goss:latest AS goss
 
 FROM debian:trixie-slim
 
-ARG GOSS_VER="v0.4.9-patched"
+ARG GOSS_VER="v0.4.10-patched"
 ARG GOSS_DST="/goss"
 
 ENV GOSS_VER=${GOSS_VER} \
@@ -231,7 +231,7 @@ For projects outside this monorepo or when the `timjdfletcher/goss` image is una
 Uses a Docker volume to cache the goss binary across test runs:
 
 ```bash
-GOSS_VERSION="v0.4.9"
+GOSS_VERSION="v0.4.10"
 
 _get_goss_arch() {
   local arch

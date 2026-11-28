@@ -80,5 +80,5 @@ usage: |
     3. Add HEALTHCHECK using goss (see README.md Pattern 1)
     4. Create goss/tests/ with build-time, healthcheck, and live tests
 
-goss_version: "v0.4.9"
+goss_version: "v0.4.10"
 goss_image: "timjdfletcher/goss:latest"

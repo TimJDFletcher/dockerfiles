@@ -26,8 +26,8 @@ COPY --from=goss /goss /usr/local/bin/goss
 
 | ARG | Default | Description |
 |-----|---------|-------------|
-| `GO_VERSION` | `1.26` | Go version for compilation |
-| `GOSS_VERSION` | `v0.4.9` | Goss release tag to build from |
+| `GO_VERSION` | `1.27` | Go version for compilation |
+| `GOSS_VERSION` | `v0.4.10` | Goss release tag to build from |
 
 ## Developer Workflow
 

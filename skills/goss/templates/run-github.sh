@@ -7,7 +7,7 @@ set -eu -o pipefail
 # === CUSTOMIZE THESE ===
 IMAGE_NAME="myorg/myimage"
 IMAGE_TAG="tmp"
-GOSS_VERSION="v0.4.9"
+GOSS_VERSION="v0.4.10"
 # === END CUSTOMIZE ===
 
 log() {

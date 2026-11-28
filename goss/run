@@ -5,7 +5,7 @@ CONTAINER_NAME=goss
 IMAGE_NAME=timjdfletcher/${CONTAINER_NAME}
 IMAGE_TAG=tmp
 PLATFORMS="linux/amd64,linux/arm64"
-GOSS_VERSION="v0.4.9"
+GOSS_VERSION="v0.4.10"
 
 log() {
   echo "==> $*"

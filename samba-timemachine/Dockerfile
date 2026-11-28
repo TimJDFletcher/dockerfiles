@@ -9,7 +9,7 @@ FROM debian:${DEBIAN_VERSION}
 
 # Arguments
 ARG SAMBA_VERSION="2:4.24.7+dfsg-1~bpo13+1"
-ARG GOSS_VER="v0.4.9-patched"
+ARG GOSS_VER="v0.4.10-patched"
 ARG GOSS_DST="/goss"
 ARG BACKUPDIR="/backups"
 ARG DOCS="docs/Container.md"
