@@ -33,7 +33,7 @@ No outstanding issues.
 
 Skills for any coding agent live under `.agents/skills/<name>/SKILL.md`. Read the skill before starting the work it names:
 
-- **Upgrade** dependencies across the repo (base images, pip, GitHub releases, apt pins, Gem lockfiles) and test every image afterwards: `.agents/skills/dockerfiles-repo-upgrade/SKILL.md`.
+- **Upgrade** dependencies across the repo (base images, pip, GitHub releases, apt pins) and test every image afterwards: `.agents/skills/dockerfiles-repo-upgrade/SKILL.md`.
 
 ### Issue tracker
 

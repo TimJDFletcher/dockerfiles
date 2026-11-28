@@ -56,4 +56,4 @@ ssl = yes
 ./run test
 ```
 
-Runs rspec tests (requires Ruby and Bundler).
+Builds the image and runs the goss tests in `goss/`.

@@ -57,4 +57,4 @@ smtp_tls_security_level = encrypt
 ./run test
 ```
 
-Runs rspec tests (requires Ruby and Bundler).
+Builds the image and runs the goss tests in `goss/`.

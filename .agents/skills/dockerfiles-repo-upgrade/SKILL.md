@@ -1,7 +1,7 @@
 ---
 name: dockerfiles-repo-upgrade
 description: >-
-  Upgrades pinned Docker base images, pip/GitHub/apt dependencies, Ruby lockfiles,
+  Upgrades pinned Docker base images, pip/GitHub/apt dependencies,
   and matching tests/docs across this dockerfiles monorepo, then runs the full
   ./run test (and ./run build where applicable) suite before considering the work
   done. Use when the user asks to upgrade all dependencies, bump images to latest,
@@ -32,7 +32,6 @@ Touch every place versions are pinned or asserted:
 | Pip / GitHub releases | Same Dockerfiles; `<project>/run` when it duplicates a version for tests |
 | Goss / integration | `<project>/goss/tests/*.yaml`, `run` scripts that `grep` version strings |
 | Docs | `<project>/AGENTS.md` tables that mirror pins; root [`AGENTS.md`](../../../AGENTS.md) and the conventions file it names, only if they cite example tags |
-| Ruby tests | `postfix/Gemfile.lock`, `offlineimap/Gemfile.lock` — run `bundle update` from those directories |
 
 Projects with Dockerfiles (inventory may drift): `checkov`, `gam`, `goss`, `postfix`, `samba-timemachine`, `spf-flattener`, `ssh-audit`, `tcpdump`, `toolbox`, `offlineimap`, `yajsv`.
 
@@ -50,7 +49,6 @@ Projects with Dockerfiles (inventory may drift): `checkov`, `gam`, `goss`, `post
 1. Update **`Dockerfile`** `ARG` defaults (and any duplicated pins in `run`).
 2. Update **goss** / **run** assertions so expected version substrings match real CLI output (`gam version`, `checkov --version`, `supercronic --version`, etc.).
 3. Update **`AGENTS.md`** tables that document the same pins (avoid stale docs).
-4. **`bundle update`** in `postfix/` and `offlineimap/` when Ruby deps should move forward; commit resulting **`Gemfile.lock`** changes.
 
 ## Mandatory: test after every upgrade
 
@@ -103,4 +101,4 @@ done
 
 ## After the upgrade
 
-Summarize what changed (images, pip versions, GitHub tags, Gem major bumps), **list which `./run test` / `./run build` commands succeeded**, and note anything skipped (e.g. spf-flattener without `container`, already-latest pins, unpinned stacks like `media/`).
+Summarize what changed (images, pip versions, GitHub tags), **list which `./run test` / `./run build` commands succeeded**, and note anything skipped (e.g. spf-flattener without `container`, already-latest pins, unpinned stacks like `media/`).
