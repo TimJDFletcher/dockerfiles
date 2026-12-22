@@ -2,8 +2,8 @@
 
 Port 2222
 
-# Strong key exchange algorithms only (no NIST curves)
-KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512
+# Post-quantum hybrid key exchange only (ssh-audit 3.9 warns on anything else)
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
 
 # Strong ciphers only
 Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr

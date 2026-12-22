@@ -8,11 +8,11 @@ file:
     filetype: file
 
 command:
-  # Version must match pinned version (7.41.0)
+  # Version must match pinned version (7.57.2)
   gam version:
     exit-status: 0
     stdout:
-      - "GAM 7.41"
+      - "GAM 7.57"
     timeout: 30000
 
   # Help output works
@@ -22,18 +22,18 @@ command:
       - "GAM"
     timeout: 10000
 
-  # Verify exact pip package version
+  # Verify exact pip package version (upstream zero-pads the patch in its metadata: 7.57.02)
   pip show gam7:
     exit-status: 0
     stdout:
-      - "Version: 7.41.0"
+      - '/^Version: 7\.57\.0?2$/'
     timeout: 5000
 
   # Test entrypoint exec path (arbitrary commands work)
   python --version:
     exit-status: 0
     stdout:
-      - "Python 3.13"
+      - "Python 3.15"
     timeout: 5000
 
   # Network connectivity to Google APIs

@@ -6,15 +6,15 @@ Docker container for [ssh-audit](https://github.com/jtesta/ssh-audit), an SSH se
 
 | Component | Value |
 |-----------|-------|
-| Base Image | `python:3.13.13-slim` |
-| Package | `ssh-audit==3.3.0` via pip |
+| Base Image | `python:3.14.9-slim` |
+| Package | `ssh-audit==3.9.0` via pip |
 
 ## Build Args
 
 | Arg | Default | Description |
 |-----|---------|-------------|
-| `PYTHON_VERSION` | `3.13.13-slim` | Python base image tag |
-| `SSH_AUDIT_VERSION` | `3.3.0` | ssh-audit package version |
+| `PYTHON_VERSION` | `3.14.9-slim` | Python base image tag |
+| `SSH_AUDIT_VERSION` | `3.9.0` | ssh-audit package version |
 
 ## Developer Workflow (`./run`)
 
@@ -45,7 +45,7 @@ docker-compose.yml
 ```
 
 **Hardened sshd (test-sshd)** validates a secure baseline:
-- Strong KEX only (curve25519, sntrup761, DH group16/18)
+- Post-quantum hybrid KEX only (mlkem768x25519, sntrup761x25519); ssh-audit 3.9 warns on classical KEX
 - Strong ciphers only (chacha20, AES-GCM, AES-CTR)
 - Strong MACs only (SHA-256/512-ETM, umac-128-etm)
 - No NIST curves, no SHA-1

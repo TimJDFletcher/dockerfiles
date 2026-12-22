@@ -10,7 +10,7 @@ TESTHOST="carbon"
 GOSS_DST="/goss"
 CONTAINER_NAME="samba-timemachine"
 # promtool, used by the tests to parse the metrics file; pinned by tag and index digest
-PROMTOOL_IMAGE="quay.io/prometheus/prometheus:v3.15.0@sha256:efd719c99d83b060d9daefdcf00360461adf279f45ef5391f8d111892118753e"
+PROMTOOL_IMAGE="quay.io/prometheus/prometheus:v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # --- Helper Functions ---

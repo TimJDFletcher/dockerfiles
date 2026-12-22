@@ -10,8 +10,8 @@ Provide a Docker container packaging [GAM](https://github.com/GAM-team/GAM) (Goo
 
 | Component | Value |
 |-----------|-------|
-| Base Image | `python:3.13.13-slim` |
-| Package | `gam7==7.41.0` |
+| Base Image | `python:3.15.3-slim` |
+| Package | `gam7==7.57.2` |
 | CLI Command | `gam` |
 | Docker Hub | `timjdfletcher/gam` |
 
@@ -19,8 +19,8 @@ Provide a Docker container packaging [GAM](https://github.com/GAM-team/GAM) (Goo
 
 | ARG | Default | Purpose |
 |-----|---------|---------|
-| `PYTHON_VERSION` | `3.13.13-slim` | Python base image tag |
-| `GAM_VERSION` | `7.41.0` | gam7 pip package version |
+| `PYTHON_VERSION` | `3.15.3-slim` | Python base image tag |
+| `GAM_VERSION` | `7.57.2` | gam7 pip package version |
 
 ## 4. File Structure
 
@@ -57,7 +57,7 @@ Uses the shared `goss-bin` Docker volume pattern. Tests validate:
 | Test | Purpose | Duration |
 |------|---------|----------|
 | `/entrypoint` file | Exists with 0755 permissions | <1s |
-| `gam version` | Shows correct version (7.41.0) | ~1s |
+| `gam version` | Shows correct version (7.57.2) | ~1s |
 | `gam --help` | Help output works | ~1s |
 | `pip show gam7` | Exact package version installed | <1s |
 | `python --version` | Entrypoint exec path works | <1s |
@@ -88,7 +88,7 @@ After release, switch back to `main` with `git checkout main`.
 
 | Dependency | Check URL |
 |------------|-----------|
-| Python base | https://hub.docker.com/_/python/tags?name=3.13 |
+| Python base | https://hub.docker.com/_/python/tags?name=3.15 |
 | gam7 | https://pypi.org/project/gam7/ |
 
 Update `PYTHON_VERSION` and `GAM_VERSION` ARGs in Dockerfile, update tests, run `./run test`.
