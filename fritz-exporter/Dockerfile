@@ -1,10 +1,10 @@
-ARG PYTHON_VERSION="3.14.7-alpine"
+ARG PYTHON_VERSION="3.15.3-alpine"
 
-# Build the wheel from our fork, pinned by commit SHA
+# Build the wheel from upstream, pinned by commit SHA
 FROM python:${PYTHON_VERSION} AS build
-ARG FRITZ_EXPORTER_REPO="https://github.com/TimJDFletcher/fritz_exporter.git"
-# fritzexporter-v3.5.1-estate.1
-ARG FRITZ_EXPORTER_COMMIT="34f597c2a3bd2c60eb2085d91b26afdecca29d4d"
+ARG FRITZ_EXPORTER_REPO="https://github.com/pdreker/fritz_exporter.git"
+# fritzexporter-v4.1.0
+ARG FRITZ_EXPORTER_COMMIT="514029eb2fa4482005a8b602bdca6dc15102cb84"
 
 RUN apk add --no-cache build-base libffi-dev openssl-dev rust cargo git && \
     pip install --no-cache-dir --upgrade pip build
@@ -20,7 +20,9 @@ FROM python:${PYTHON_VERSION}
 
 LABEL Name=fritz-exporter
 EXPOSE 9787
-ENV PIP_NO_CACHE_DIR="true"
+# The exporter defaults to 127.0.0.1, unreachable through a published port
+ENV PIP_NO_CACHE_DIR="true" \
+    FRITZ_LISTEN_ADDRESS="0.0.0.0"
 
 COPY --from=build /src/dist/*.whl /tmp/
 
