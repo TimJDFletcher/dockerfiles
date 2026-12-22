@@ -16,7 +16,7 @@ A monorepo of Docker container projects for personal infrastructure. Each subdir
 | `checkov` | Bridgecrew Checkov security scanner | Active | Pinned versions; has goss tests |
 | `toolbox` | Generic Debian toolbox container | Maintained | Debian trixie; build-arg driven tools |
 | `yajsv` | JSON schema validator (Go) | Active | Multi-stage scratch build (~5MB); has tests |
-| `fritz-exporter` | FRITZ! Prometheus exporter, our fork | Active | Builds `TimJDFletcher/fritz_exporter` at a pinned SHA; optical-levels patch; uid 65534; has tests |
+| `fritz-exporter` | FRITZ! Prometheus exporter | Active | Builds upstream `pdreker/fritz_exporter` at a pinned SHA; uid 65534; has tests |
 | `offlineimap` | Email sync with supercronic | Active | Debian trixie; has goss tests |
 | `postfix` | SMTP relay | Active | Debian trixie; has goss tests |
 | `tcpdump` | Network debugging | Active | Debian trixie; has goss + integration tests |
@@ -53,7 +53,7 @@ See `.cursorrules` for full details. Key points:
 
 - **`./run` script**: Standard interface (`build`, `clean`, `release`)
 - **Tags**: `<project>-v<MAJOR>.<MINOR>.<PATCH>`
-- **Base images**: Pin versions via `ARG` (e.g., `ARG DEBIAN_VERSION="trixie-20260406-slim"`)
+- **Base images**: Pin versions via `ARG` (e.g., `ARG DEBIAN_VERSION="trixie-20261218-slim"`)
 - **Builds**: Purge build deps in same `RUN` layer, use `--no-install-recommends`
 - **Multi-arch**: Release builds target `linux/amd64,linux/arm64`
 

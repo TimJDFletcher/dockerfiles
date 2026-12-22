@@ -5,7 +5,7 @@ IMAGE_NAME=timjdfletcher/${CONTAINER_NAME}
 IMAGE_TAG=tmp
 PLATFORMS="linux/amd64,linux/arm64"
 # Version the fork's pyproject.toml declares at FRITZ_EXPORTER_COMMIT
-EXPECTED_VERSION="3.5.1"
+EXPECTED_VERSION="4.1.0"
 
 log() {
   echo "==> $*"
@@ -36,20 +36,13 @@ test() {
 
   log "Testing container image directly..."
 
-  # Upstream's --version prints "develop" (it looks up the wrong distribution
-  # name), so check the installed package's metadata instead.
-  log "Test: installed version is ${EXPECTED_VERSION}"
+  log "Test: --version is ${EXPECTED_VERSION}"
   local actual_version
-  actual_version=$(docker run --rm --entrypoint python "${IMAGE_NAME}:${IMAGE_TAG}" \
-    -c "from importlib.metadata import version; print(version('fritz-exporter'))")
-  if [ "${actual_version}" != "${EXPECTED_VERSION}" ]; then
+  actual_version=$(docker run --rm "${IMAGE_NAME}:${IMAGE_TAG}" --version)
+  if ! echo "${actual_version}" | grep -qwF "${EXPECTED_VERSION}"; then
     echo "  FAIL: expected ${EXPECTED_VERSION}, got ${actual_version}"
     exit 1
   fi
-  echo "  PASS"
-
-  log "Test: --version exits 0"
-  docker run --rm "${IMAGE_NAME}:${IMAGE_TAG}" --version >/dev/null
   echo "  PASS"
 
   log "Test: runs as uid 65534 by default"
@@ -61,7 +54,7 @@ test() {
   fi
   echo "  PASS"
 
-  log "Test: fibre fallback patch is in the image"
+  log "Test: fibre optical-level fallback is in the image"
   docker run --rm --entrypoint python "${IMAGE_NAME}:${IMAGE_TAG}" \
     -c "from fritzexporter.fritz_fiber import FIBER_STATS_PAGE; print(FIBER_STATS_PAGE)" \
     | grep -qx "fiberStats"
@@ -74,6 +67,30 @@ test() {
     echo "  FAIL: expected exit 1 and 'Required env variables missing', got exit ${status}: ${output}"
     exit 1
   fi
+  echo "  PASS"
+
+  # The exporter binds 127.0.0.1 unless told otherwise, which makes a published
+  # port unreachable. 192.0.2.1 (TEST-NET-1) stands in for an offline device.
+  log "Test: metrics are reachable through a published port"
+  local container port reachable=""
+  container=$(docker run -d -p 127.0.0.1::9787 \
+    -e FRITZ_HOSTNAME=192.0.2.1 -e FRITZ_USERNAME=test -e FRITZ_PASSWORD=test \
+    -e FRITZ_CONNECTION_TIMEOUT=1 "${IMAGE_NAME}:${IMAGE_TAG}")
+  port=$(docker port "${container}" 9787/tcp | head -1 | sed 's/.*://')
+  for _ in {1..20}; do
+    if curl -fsS --max-time 5 "http://127.0.0.1:${port}/metrics" 2>/dev/null | grep -q '^fritz_device_reachable'; then
+      reachable=yes
+      break
+    fi
+    sleep 1
+  done
+  if [ -z "${reachable}" ]; then
+    echo "  FAIL: no fritz_device_reachable metric on port ${port}"
+    docker logs "${container}" 2>&1 | tail -5
+    docker rm -f "${container}" >/dev/null
+    exit 1
+  fi
+  docker rm -f "${container}" >/dev/null
   echo "  PASS"
 
   log "All tests passed!"
