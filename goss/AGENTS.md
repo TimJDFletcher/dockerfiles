@@ -26,7 +26,7 @@ COPY --from=goss /goss /usr/local/bin/goss
 
 | ARG | Default | Description |
 |-----|---------|-------------|
-| `GO_VERSION` | `1.27` | Go version for compilation |
+| `GO_VERSION` | `1.27.5` | Go version for compilation |
 | `GOSS_VERSION` | `v0.4.10` | Goss release tag to build from |
 
 ## Developer Workflow
@@ -40,7 +40,7 @@ COPY --from=goss /goss /usr/local/bin/goss
 
 ## Updating Dependencies
 
-The Dockerfile runs `go get golang.org/x/crypto@latest` before building to pull the latest patched version. To update goss itself:
+The Dockerfile runs `go get golang.org/x/crypto@latest golang.org/x/net@latest` before building to pull the latest patched versions. Go is pinned to a patch release, because a floating `1.27` tag lets a stale local image keep an old stdlib; bump `GO_VERSION` when trivy reports `stdlib` findings. To update goss itself:
 
 1. Check https://github.com/goss-org/goss/releases for new versions
 2. Update `GOSS_VERSION` in the `run` script
