@@ -118,6 +118,8 @@ The Samba version must match what's available in `trixie-backports`. If the vers
 
 **Goss updates:** See the `../goss/AGENTS.md` for updating goss. Goss is built from source with patched dependencies in a separate project.
 
+**Release goss first.** `./run test` and `./run trivy` use the local `goss:tmp`, but `./run release` builds the pushed image from `goss:latest` on Docker Hub. After a goss fix, run `cd ../goss && ./run release` before releasing this image, or the published image keeps the old binary. Put the two release tags on different commits: `git describe --exact-match` returns only one tag per commit.
+
 After updating, run `./run test` to validate the build and all integration tests still pass.
 
 ## macOS Native Containers
