@@ -50,6 +50,7 @@ The Dockerfile runs `go get golang.org/x/crypto@latest golang.org/x/net@latest` 
 
 The build:
 - Uses `CGO_ENABLED=0` for a fully static binary
+- Cross-compiles on the build host's platform (`BUILDPLATFORM`), because the Go toolchain crashes under qemu emulation
 - Strips debug info with `-ldflags "-s -w"`
 - Updates vulnerable dependencies before compilation
 - Runs trivy scan as part of `./run test`
